@@ -1,5 +1,7 @@
 # 🎓 Study in the USA Assistant (RAG)
 
+**🔗 Live demo: https://us-study-assistant.streamlit.app**
+
 A Retrieval-Augmented Generation (RAG) chatbot that answers questions from students in Azerbaijan about
 **studying in the USA** — exchange and scholarship programs, the Azerbaijani State Program for study abroad,
 and the F-1 student visa — **using only official documents and showing its sources**.
@@ -63,7 +65,7 @@ Python · sentence-transformers (multilingual E5) · scikit-learn · NumPy · Op
 ## Next steps
 - [ ] Hybrid search (TF-IDF + E5) and a re-ranker
 - [ ] Answer-quality evaluation (faithfulness to sources)
-- [ ] Deploy on Streamlit Community Cloud (free)
+- [x] Deploy on Streamlit Community Cloud
 
 ## Author
 Narmin Rizayeva — M.S. Applied Machine Learning, University of Maryland ·
