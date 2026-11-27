@@ -2,7 +2,10 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")  # reads LLM_API_KEY etc. from .env (never committed)
 DATA_DIR = Path(os.getenv("DATA_DIR", ROOT / "data"))
 RAW_DIR = DATA_DIR / "raw"                 # put PDFs / .txt / .md / .html files here
 PROCESSED_DIR = DATA_DIR / "processed"
@@ -26,4 +29,4 @@ E5_MODEL = os.getenv("E5_MODEL", "intfloat/multilingual-e5-small")
 # Leave LLM_API_KEY empty to run in "retrieval only" mode (no generated answer).
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
