@@ -14,5 +14,18 @@ https://edu.gov.az/az/news-and-updates/21364-1
 # State Program 2022–2026 (full text, PDF, president.az)
 https://static.president.az/upload/Files/2022/02/28/0d175b1e2716f120d1b22290e2f81af7_8497713.pdf
 
-# TODO (Narmin): add the Global UGRAD page of the U.S. Embassy in Baku, EducationUSA pages,
-# and your university's international student office (ISSS) pages about CPT/OPT.
+# U.S. Embassy in Azerbaijan — Fulbright Foreign Student Program (master's / PhD in the USA) + FAQ
+https://az.usembassy.gov/fulbright-foreign-student-program/
+https://az.usembassy.gov/degree-programs-frequently-asked-questions/
+
+# University of Maryland ISSS — working on an F-1 visa (on-campus jobs, CPT internships, OPT, STEM OPT)
+https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students
+https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students/campus-employment
+https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students/curricular-practical-training-cpt
+https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students/optional-practical-training-opt
+https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students/post-completion-opt
+https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students/opt-stem-extension
+https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students/unpaid-work
+
+# Not added: exchanges.state.gov (Global UGRAD) and educationusa.state.gov block automated downloads (403);
+# the U.S. Embassy Baku site currently has no Global UGRAD page. Save them manually into data/raw/ if needed.

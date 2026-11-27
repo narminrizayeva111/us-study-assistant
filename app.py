@@ -2,7 +2,7 @@
 import streamlit as st
 
 from src import config
-from src.rag import Retriever, answer
+from src.rag import answer, get_retriever
 
 st.set_page_config(page_title="Study in the USA Assistant", page_icon="🎓")
 st.title("🎓 Study in the USA Assistant")
@@ -14,12 +14,12 @@ st.caption("Answers questions about studying in the USA (scholarships, admission
 @st.cache_resource(show_spinner="Building the document index (first start only)…")
 def load_retriever():
     # data/processed/ is not in git, so on a fresh server (e.g. Streamlit Cloud) build it once.
-    if not (config.INDEX_DIR / config.EMBEDDER / "vectors.npy").exists():
+    from src.embed import build_index, index_exists
+    if not index_exists(config.EMBEDDER):
         from src import ingest
-        from src.embed import build_index
         ingest.main()
         build_index(config.EMBEDDER)
-    return Retriever(config.EMBEDDER)
+    return get_retriever(config.EMBEDDER)
 
 
 retriever = load_retriever()

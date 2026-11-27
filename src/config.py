@@ -19,10 +19,12 @@ CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", 150))
 
 # Retrieval
 TOP_K = int(os.getenv("TOP_K", 5))
+RRF_K = int(os.getenv("RRF_K", 60))           # Reciprocal Rank Fusion constant (hybrid search)
+MIN_SCORE = float(os.getenv("MIN_SCORE", 0.82))  # below this E5 similarity the bot says "not found" (calibrated in evaluate)
 
 # Embeddings: "e5" (multilingual neural model, works for English/Russian/Azerbaijani)
 # or "tfidf" (simple keyword baseline that needs no download)
-EMBEDDER = os.getenv("EMBEDDER", "e5")
+EMBEDDER = os.getenv("EMBEDDER", "hybrid")
 E5_MODEL = os.getenv("E5_MODEL", "intfloat/multilingual-e5-small")
 
 # LLM: any OpenAI-compatible API (OpenAI, Groq, Google Gemini, local Ollama...).

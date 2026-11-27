@@ -1,0 +1,13 @@
+# Questions the documents do NOT answer — used to calibrate the "not found" threshold (MIN_SCORE)
+What is the best pizza place in College Park?
+Who won the last FIFA World Cup?
+How do I cook plov?
+What is the weather in Baku tomorrow?
+How do I reset my iPhone password?
+Which laptop should I buy for machine learning?
+Какой фильм посмотреть сегодня вечером?
+Как приготовить борщ?
+Сколько стоит билет на метро в Москве?
+Bakıda ən yaxşı restoran hansıdır?
+Futbol üzrə Azərbaycan çempionatında kim qalib gəlib?
+How tall is Mount Everest?

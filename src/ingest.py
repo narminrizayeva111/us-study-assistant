@@ -103,13 +103,15 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
     return [c for c in chunks if len(c) > 50]  # drop tiny fragments
 
 
-def main() -> None:
+def load_documents(verbose: bool = True) -> list[dict]:
+    """Read every file in data/raw/ and download every URL in data/sources.txt."""
     docs = []
     for path in sorted(config.RAW_DIR.glob("*")):
         doc = load_file(path)
         if doc:
             docs.append(doc)
-            print(f"  + file {path.name}")
+            if verbose:
+                print(f"  + file {path.name}")
     if config.SOURCES_FILE.exists():
         for line in config.SOURCES_FILE.read_text().splitlines():
             url = line.strip()
@@ -117,14 +119,20 @@ def main() -> None:
                 doc = load_url(url)
                 if doc:
                     docs.append(doc)
-                    print(f"  + url  {url}")
+                    if verbose:
+                        print(f"  + url  {url}")
+    return docs
 
+
+def write_chunks(docs: list[dict], size: int = config.CHUNK_SIZE, overlap: int = config.CHUNK_OVERLAP,
+                 verbose: bool = True) -> int:
+    """Split documents into chunks and save them to data/processed/chunks.jsonl. Returns the chunk count."""
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     n = 0
     with open(config.CHUNKS_FILE, "w", encoding="utf-8") as f:
         for doc in docs:
-            chunks = chunk_text(clean(doc["text"]), config.CHUNK_SIZE, config.CHUNK_OVERLAP)
-            if not chunks:
+            chunks = chunk_text(clean(doc["text"]), size, overlap)
+            if not chunks and verbose:
                 print(f"  ! {doc['source']}: 0 chunks (page is empty or built by JavaScript)"
                       " -> save it manually into data/raw/")
             for i, chunk in enumerate(chunks):
@@ -132,6 +140,12 @@ def main() -> None:
                           "title": doc["title"], "text": chunk}
                 f.write(json.dumps(record, ensure_ascii=False) + "\n")
                 n += 1
+    return n
+
+
+def main() -> None:
+    docs = load_documents()
+    n = write_chunks(docs)
     print(f"Done: {len(docs)} documents -> {n} chunks -> {config.CHUNKS_FILE}")
 
 

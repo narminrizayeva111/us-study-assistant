@@ -26,4 +26,13 @@ assert top["source"] == "visa_notes.txt", top
 top = retriever.search("scholarship application transcripts", k=1)[0]
 assert top["source"] == "scholarship_notes.md", top
 print("ANSWER (no key):", rag.answer("visa interview", retriever)["answer"])
+
+# hybrid search: Reciprocal Rank Fusion rewards chunks ranked high by BOTH retrievers
+import numpy as np  # noqa: E402
+fused = rag.reciprocal_rank_fusion([np.array([2, 0, 1]), np.array([2, 1, 0])])
+assert fused.argmax() == 2, fused
+# "not found" message is returned in the language of the question
+assert rag.detect_language("Сколько дней?") == "ru"
+assert rag.detect_language("Neçə gün qala bilərəm?") == "az"
+assert rag.detect_language("How many days?") == "en"
 print("All tests passed ✅")

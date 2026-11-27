@@ -64,7 +64,16 @@ def get_embedder(name: str):
     return E5Embedder() if name == "e5" else TfidfEmbedder()
 
 
+def index_exists(name: str = config.EMBEDDER) -> bool:
+    parts = ["tfidf", "e5"] if name == "hybrid" else [name]
+    return all((config.INDEX_DIR / p / "vectors.npy").exists() for p in parts)
+
+
 def build_index(name: str = config.EMBEDDER) -> None:
+    if name == "hybrid":  # hybrid search = both indexes over the same chunks
+        build_index("tfidf")
+        build_index("e5")
+        return
     chunks = load_chunks()
     texts = [c["text"] for c in chunks]
     embedder = get_embedder(name).fit(texts)
