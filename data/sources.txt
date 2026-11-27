@@ -1,0 +1,18 @@
+# Official sources — one URL per line. Lines starting with # are ignored.
+# Add more pages as you find them (only official .gov / university / program websites!).
+
+# U.S. Department of State — student visas (F-1)
+#https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html
+
+# U.S. Department of Homeland Security — Study in the States (F-1 guide)
+# https://studyinthestates.dhs.gov/guide/f-1/f-1-postsecondary
+
+# Azerbaijan Ministry of Science and Education — study abroad / State Program
+https://edu.gov.az/az/higher-education/xarici-tehsil
+https://edu.gov.az/az/news-and-updates/21364-1
+
+# State Program 2022–2026 (full text, PDF, president.az)
+https://static.president.az/upload/Files/2022/02/28/0d175b1e2716f120d1b22290e2f81af7_8497713.pdf
+
+# TODO (Narmin): add the Global UGRAD page of the U.S. Embassy in Baku, EducationUSA pages,
+# and your university's international student office (ISSS) pages about CPT/OPT.
